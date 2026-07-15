@@ -14,7 +14,7 @@ export function NavBar(){
     return(
         <div className="w-full py-5 flex items-center justify-between">
             <div className="flex items-center gap-8">
-               <Link href="/"><h1 className="text-3xl font-bold">Blog <span className="text-blue-500">Space</span></h1></Link>
+               <Link href="/"><h1 className="text-3xl font-bold">Blog <span className="text-primary">Space</span></h1></Link>
             </div>
             <div className="flex items-center gap-2">
                 <Link className={buttonVariants({variant:"ghost"})} href="/">Home</Link>

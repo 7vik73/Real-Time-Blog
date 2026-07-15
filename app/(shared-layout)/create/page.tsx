@@ -1,40 +1,40 @@
 "use client"
 
+
+import { createBlogPostAction } from "@/app/actions";
 import { postSchema } from "@/app/schemas/blog";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { api } from "@/convex/_generated/api";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "convex/react";
+
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Controller } from 'react-hook-form'
-import { toast } from "sonner";
+
 import { z } from "zod";
 
 export default function CreateRoute() {
     const [isPending, startTransition] = useTransition()
     const router = useRouter()
-    const mutation = useMutation(api.posts.createPost)
+
     const form = useForm({
         resolver: zodResolver(postSchema),
         defaultValues: {
             title: "",
-            content: ""
+            content: "",
+            image: undefined
         }
     })
     function onSubmit(data: z.infer<typeof postSchema>) {
-        startTransition(() => {
-            mutation({
-                title: data.title,
-                content: data.content
-            })
-            toast.success("Post created successfully")
-            router.push("/")
+        startTransition(async () => {
+            console.log("hello from client")
+            await createBlogPostAction(data)
         })
 
     }
@@ -71,13 +71,25 @@ export default function CreateRoute() {
                                     )}
                                 </Field>
                             )} />
-                            <Button type="submit" className="w-full" disabled={isPending}>{isPending?(
+                            <Controller name="image" control={form.control} render={({ field, fieldState }) => (
+                                <Field>
+                                    <FieldLabel>Image</FieldLabel>
+                                    <Input type="file" accept="image/*" aria-invalid={fieldState.invalid} placeholder="It's great to be an Indian..." onChange={(event) => {
+                                        const file = event.target.files?.[0]
+                                        field.onChange(file)
+                                    }} />
+                                    {fieldState.invalid && (
+                                        <FieldError errors={[fieldState.error]} />
+                                    )}
+                                </Field>
+                            )} />
+                            <Button type="submit" className="w-full" disabled={isPending}>{isPending ? (
                                 <>
                                     <Loader2 className="size-4 animate-spin" />
                                     <span>Loading...</span>
                                 </>
-                                ):(<span>Create Post</span>
-                        )}</Button>
+                            ) : (<span>Create Post</span>
+                            )}</Button>
                         </FieldGroup>
                     </form>
                 </CardContent>
