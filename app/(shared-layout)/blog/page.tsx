@@ -12,6 +12,7 @@ import { Suspense } from "react"
 
 import type { Metadata } from 'next'
 import { cacheLife, cacheTag } from "next/cache"
+import { connection } from "next/server"
  
 export const metadata: Metadata = {
   title:"Blogs",
@@ -34,9 +35,10 @@ export default function BlogPage() {
 }
 
 export async function LoadingBlogList(){
-    "use cache"
-    cacheLife("hours")
-    cacheTag("blog")
+    // "use cache"
+    // cacheLife("hours")
+    // cacheTag("blog")
+    await connection()
     const data = await fetchQuery(api.posts.getPosts)
     return(
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
