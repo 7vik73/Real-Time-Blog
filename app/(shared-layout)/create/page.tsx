@@ -23,7 +23,7 @@ export default function CreateRoute() {
     const [isPending, startTransition] = useTransition()
     const router = useRouter()
 
-    const form = useForm({
+    const form = useForm<z.infer<typeof postSchema>>({
         resolver: zodResolver(postSchema),
         defaultValues: {
             title: "",
