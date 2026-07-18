@@ -5,8 +5,8 @@ import { postSchema } from "./schemas/blog";
 import { api } from "@/convex/_generated/api";
 import { redirect } from "next/navigation";
 import { fetchAuthMutation, isAuthenticated } from "@/lib/auth-server";
-import { error } from "console";
-import { revalidatePath } from "next/cache";
+
+import { updateTag } from "next/cache";
 
 export async function createBlogPostAction(data: z.infer<typeof postSchema>) {
     const parsed = postSchema.safeParse(data)
@@ -45,6 +45,6 @@ export async function createBlogPostAction(data: z.infer<typeof postSchema>) {
             error: "Failed to create Post"
         }
     }
-    revalidatePath("/blog")
+    updateTag("blog")
     return redirect("/blog")
 }

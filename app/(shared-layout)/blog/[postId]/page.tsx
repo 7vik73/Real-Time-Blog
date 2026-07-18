@@ -10,6 +10,7 @@ import { CommentSection } from "@/components/web/CommentSection";
 import { title } from "process";
 import { PostPresence } from "@/components/web/PostPresense";
 import { getToken } from "@/lib/auth-server";
+import { redirect } from "next/navigation";
 
 
 interface PostIdPageProps {
@@ -40,7 +41,9 @@ export default async function PostIdPage({ params }: PostIdPageProps) {
         }),
         await fetchQuery(api.presence.getUserId,{},{token})
     ])
-
+    if(!userId){
+        redirect("/auth/login")
+    }
 
     if (!post) {
         return (
